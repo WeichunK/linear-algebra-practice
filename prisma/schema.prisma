@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id              String           @id @default(cuid())
+  name            String
+  email           String           @unique
+  createdAt       DateTime         @default(now())
+  progress        Progress[]
+  labSubmissions  LabSubmission[]
+}
+
+model Progress {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  moduleId    String   // "module-1", "module-2", etc.
+  weekId      String   // "week-1", "week-2", etc.
+  completed   Boolean  @default(false)
+  lastVisited DateTime @default(now())
+  
+  @@unique([userId, moduleId, weekId])
+}
+
+model LabSubmission {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  labId       String   // "lab-1", "lab-2", etc.
+  code        String   // User's submitted code
+  feedback    String?  // AI-generated feedback
+  score       Int?     // 0-100
+  submittedAt DateTime @default(now())
+}

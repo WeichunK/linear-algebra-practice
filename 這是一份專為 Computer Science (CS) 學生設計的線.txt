@@ -1,0 +1,114 @@
+這是一份專為 **Computer Science (CS)** 學生設計的線性代數課程大綱。與傳統數學系的線性代數不同，這份大綱會更強調**矩陣運算 (Matrix Computations)**、**數值方法 (Numerical Linear Algebra)** 以及在**機器學習、圖學與演算法**中的實際應用。
+
+課程總時數設定為 **60 小時**（約 15-16 週，每週 4 小時）。
+
+---
+
+# 🖥️ CS 導向線性代數課程大綱 (60小時)
+
+### 課程核心目標
+1.  **幾何直覺**：理解向量空間、投影與變換的幾何意義。
+2.  **計算思維**：不只手算，更要理解電腦如何處理矩陣 (Complexity, Stability)。
+3.  **實際應用**：連結 SVD、PCA、PageRank、Least Squares 等 CS 關鍵技術。
+
+---
+
+## 模組一：線性方程組與矩陣運算基礎 (12 小時)
+> **重點：** 理解 $Ax=b$ 的本質，以及電腦如何透過矩陣分解高效解題。
+
+* **第 1 週：向量與線性方程組幾何觀點**
+    * 行觀點 (Column Picture) vs. 列觀點 (Row Picture)。
+    * 矩陣乘法的四種看法 (特別是 Column-Linear Combination)。
+    * *CS 應用：圖像處理中的線性組合。*
+* **第 2 週：高斯消去法與矩陣分解**
+    * Gaussian Elimination 與 Back-substitution。
+    * **LU 分解 (LU Decomposition)**：為什麼電腦喜歡用 LU 分解？
+    * 置換矩陣 (Permutation Matrices)。
+* **第 3 週：矩陣代數與逆矩陣**
+    * 反矩陣 (Inverse) 的存在性與計算 (Gauss-Jordan)。
+    * 轉置 (Transpose) 與對稱矩陣。
+    * *CS 應用：矩陣運算的演算法複雜度 (Big O)。*
+
+## 模組二：向量空間與子空間 (12 小時)
+> **重點：** 抽象化的開始，理解資料的「維度」與「相依性」。
+
+* **第 4 週：向量空間與子空間**
+    * Vector Spaces 定義。
+    * Null Space ($Ax=0$) 與 Column Space ($Ax=b$)。
+    * Pivot variables 與 Free variables。
+* **第 5 週：線性獨立、基底與維度**
+    * Linear Independence。
+    * Basis 與 Dimension。
+    * Rank-Nullity Theorem (重要定理)。
+* **第 6 週：四個基本子空間**
+    * Column Space, Null Space, Row Space, Left Null Space。
+    * 這四個空間的正交關係圖解。
+    * *CS 應用：資料壓縮的概念、網路連通性 (Graphs)。*
+
+## 模組三：正交性、投影與最小平方法 (14 小時)
+> **重點：** 這是機器學習 (Linear Regression) 與電腦圖學的核心基礎。
+
+* **第 7 週：正交性 (Orthogonality)**
+    * 內積 (Dot Product) 與長度 (Norms)。
+    * 正交向量與正交子空間。
+    * 正交補空間 (Orthogonal Complements)。
+* **第 8 週：投影 (Projections) 與最小平方法**
+    * 投影矩陣 (Projection Matrices)。
+    * **最小平方法 (Least Squares Approximation)**：當 $Ax=b$ 無解時怎麼辦？
+    * *CS 應用：線性迴歸 (Linear Regression)、擬合數據。*
+* **第 9 週：正交基底與 Gram-Schmidt**
+    * Orthonormal Vectors 與 Orthogonal Matrices ($Q$)。
+    * Gram-Schmidt 正交化過程。
+    * **QR 分解 (QR Decomposition)**。
+    * *CS 應用：數值穩定性 (Numerical Stability)。*
+* **第 10 週：期中考與檢討**
+
+## 模組四：特徵值與特徵向量 (10 小時)
+> **重點：** 理解矩陣的「動態」行為，應用於 PageRank 和動態系統。
+
+* **第 11 週：行列式 (Determinants) 與特徵值導論**
+    * 行列式的幾何意義 (體積)。(註：CS 課程通常不強調行列式的繁瑣計算)
+    * 特徵值 (Eigenvalues) 與特徵向量 (Eigenvectors) 的定義：$Ax = \lambda x$。
+* **第 12 週：對角化 (Diagonalization)**
+    * 矩陣對角化 $S \Lambda S^{-1}$。
+    * 差分方程 (Difference Equations) 與矩陣冪次 $A^k$。
+    * *CS 應用：Google PageRank 演算法、Markov Chains。*
+
+## 模組五：現代線性代數——SVD 與資料科學 (12 小時)
+> **重點：** 這是現代 AI 與 Data Science 最強大的工具。
+
+* **第 13 週：對稱矩陣與正定矩陣**
+    * 譜定理 (Spectral Theorem)：對稱矩陣的特徵值為實數且特徵向量正交。
+    * 正定矩陣 (Positive Definite Matrices) 與二次式 (Quadratic Forms)。
+    * *CS 應用：最佳化問題 (Optimization) 的 Hessian Matrix。*
+* **第 14 週：奇異值分解 (SVD)**
+    * **SVD (Singular Value Decomposition)**：$A = U \Sigma V^T$。
+    * SVD 的幾何意義。
+    * SVD 與特徵值的關係。
+* **第 15 週：SVD 應用——PCA 與圖像壓縮**
+    * 主成分分析 (Principal Component Analysis, PCA)。
+    * Low-rank Approximation (Eckart-Young Theorem)。
+    * *CS 應用：降維 (Dimensionality Reduction)、圖像壓縮、推薦系統。*
+
+---
+
+## 🛠️ 建議搭配的程式實作 (Python/NumPy)
+
+為了讓 CS 學生更有感，建議每兩週搭配一次程式作業 (Lab)：
+
+1.  **Lab 1: NumPy 暖身** - 矩陣操作、廣播機制 (Broadcasting)、效能比較 (For loop vs Vectorization)。
+2.  **Lab 2: 圖像處理** - 將圖片視為矩陣，透過矩陣變換 (旋轉、剪切) 修改圖片。
+3.  **Lab 3: 最小平方法** - 實作 Linear Regression 預測房價或簡單數據趨勢。
+4.  **Lab 4: PageRank** - 模擬一個小型網路的網頁排名系統。
+5.  **Lab 5: 圖像壓縮 (SVD)** - 對圖片進行 SVD 分解，保留前 k 個奇異值並觀察壓縮效果。
+
+---
+
+## 📚 推薦教材與參考資源
+
+1.  **首選 (CS 聖經):** *Introduction to Linear Algebra*, Gilbert Strang. (直覺強，強調應用)
+2.  **現代應用導向:** *Introduction to Applied Linear Algebra: Vectors, Matrices, and Least Squares*, Stephen Boyd & Lieven Vandenberghe. (非常適合 ML/Data Science 前導)
+3.  **數值方法導向:** *Numerical Linear Algebra*, Trefethen & Bau. (進階，適合想走演算法的學生)
+
+---
+
